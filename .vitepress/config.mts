@@ -1,0 +1,30 @@
+import { defineConfig } from 'vitepress'
+
+export default defineConfig({
+  lang: 'zh-CN',
+  title: 'myplanet',
+  description: '记录技术实践与独立开发',
+  cleanUrls: true,
+  lastUpdated: true,
+  themeConfig: {
+    nav: [{ text: '首页', link: '/' }, { text: '文章', link: '/posts/' }],
+    socialLinks: [{ icon: 'github', link: 'https://github.com/cncqw/myplanet' }],
+    search: {
+      provider: 'local',
+      options: {
+        translations: {
+          button: { buttonText: '搜索文章', buttonAriaLabel: '搜索文章' },
+          modal: {
+            noResultsText: '没有找到相关文章',
+            resetButtonTitle: '清除搜索',
+            footer: { selectText: '选择', navigateText: '切换', closeText: '关闭' }
+          }
+        }
+      }
+    },
+    outline: { label: '文章目录' },
+    lastUpdated: { text: '最后更新' },
+    returnToTopLabel: '返回顶部',
+    darkModeSwitchLabel: '外观',
+  },
+})

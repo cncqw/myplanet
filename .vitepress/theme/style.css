@@ -1,0 +1,15 @@
+:root {
+  --vp-c-brand-1: #285ca0;
+  --vp-c-brand-2: #214d88;
+  --vp-c-brand-3: #204678;
+}
+.dark {
+  --vp-c-brand-1: #9bc6ff;
+  --vp-c-brand-2: #79affa;
+  --vp-c-brand-3: #315f9e;
+}
+.blog-comments {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--vp-c-divider);
+}
