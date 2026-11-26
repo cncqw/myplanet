@@ -47,7 +47,7 @@ onBeforeUnmount(() => {
 
 <template>
   <details class="music-player" @toggle="initialize">
-    <summary>音乐播放器</summary>
+    <summary>播放控件</summary>
     <div class="music-panel">
       <p v-if="status === 'loading'" role="status">正在加载播放器…</p>
       <p v-if="status === 'failed'" role="status">播放器加载失败，请刷新后重试。</p>
@@ -57,54 +57,30 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-.music-player {
-  position: fixed;
-  z-index: 20;
-  right: max(1rem, env(safe-area-inset-right));
-  bottom: max(1rem, env(safe-area-inset-bottom));
-  width: max-content;
-  max-width: calc(100% - 2rem);
-}
-
+.music-player { min-width: 0; }
 .music-player summary {
   display: list-item;
-  width: max-content;
-  min-height: 2.75rem;
-  margin-left: auto;
-  padding: 0.625rem 1rem;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 1.5rem;
-  background: var(--vp-c-bg);
-  box-shadow: 0 4px 16px rgb(0 0 0 / 10%);
+  min-height: 2.5rem;
+  padding: 0.375rem 0.625rem;
+  border-radius: 0.375rem;
+  background: #f5f5f5;
   cursor: pointer;
-  font-weight: 600;
 }
-
 .music-player summary:focus-visible {
-  outline: 2px solid var(--vp-c-brand-1);
+  outline: 2px solid currentColor;
   outline-offset: 2px;
 }
-
-.music-panel {
-  position: absolute;
-  right: 0;
-  bottom: calc(100% + 0.5rem);
-  width: min(22rem, calc(100vw - 2rem));
-  padding: 0.5rem;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 0.75rem;
-  background: var(--vp-c-bg);
-  box-shadow: 0 8px 24px rgb(0 0 0 / 14%);
-}
-
-.music-panel p { padding: 0.5rem; }
+.music-panel { margin-top: 0.5rem; }
+.music-panel p { padding: 0.375rem; font-size: 0.875rem; }
 .music-panel :deep(.aplayer) {
   margin: 0;
+  border: 1px solid #e5e5e5;
   border-radius: 0.375rem;
-  background: var(--vp-c-bg-soft);
-  color: var(--vp-c-text-1);
+  background: #fff;
+  color: #181818;
   box-shadow: none;
 }
 .music-panel :deep(.aplayer-author),
-.music-panel :deep(.aplayer-time) { color: var(--vp-c-text-2); }
+.music-panel :deep(.aplayer-time) { color: #505050; }
+.music-panel :deep(.aplayer-info) { padding-right: 0.375rem; }
 </style>

@@ -1,11 +1,17 @@
-import { h } from 'vue'
+import { defineComponent, h, provide, ref } from 'vue'
 import DefaultTheme from 'vitepress/theme'
-import MusicPlayer from './MusicPlayer.vue'
+import SiteSidebar from './SiteSidebar.vue'
+import { selectedCategoryKey } from './category'
 import './style.css'
 
 export default {
   extends: DefaultTheme,
-  Layout: () => h(DefaultTheme.Layout, null, {
-    'layout-bottom': () => h(MusicPlayer),
+  Layout: defineComponent({
+    setup() {
+      provide(selectedCategoryKey, ref<string | null>(null))
+      return () => h(DefaultTheme.Layout, null, {
+        'layout-top': () => h(SiteSidebar),
+      })
+    },
   }),
 }

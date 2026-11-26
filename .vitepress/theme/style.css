@@ -8,3 +8,53 @@
   --vp-c-brand-2: #79affa;
   --vp-c-brand-3: #315f9e;
 }
+
+.Layout:has(> .site-sidebar) {
+  --blog-gutter: clamp(1.25rem, 3vw, 2.5rem);
+  display: grid;
+  grid-template-areas: "nav" "local" "sidebar" "content" "footer";
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto auto 1fr auto;
+  align-items: start;
+  max-width: 92rem;
+  margin-inline: auto;
+}
+
+.Layout > .VPNav { grid-area: nav; }
+.Layout > .VPLocalNav { grid-area: local; }
+.Layout > .VPFooter { grid-area: footer; }
+
+.Layout > .site-sidebar {
+  grid-area: sidebar;
+  margin: 1.5rem var(--blog-gutter) 0;
+}
+
+.Layout:has(> .site-sidebar) > .VPContent {
+  grid-area: content;
+  min-width: 0;
+  margin: 0;
+  padding: 1.5rem var(--blog-gutter) 4rem;
+}
+
+.Layout > .VPContent > .VPDoc { padding: 0; }
+.Layout > .VPContent > .VPDoc .content { padding: 0; min-width: 0; }
+
+@media (min-width: 760px) {
+  .Layout:has(> .site-sidebar) {
+    grid-template-areas: "nav nav" "local local" "sidebar content" "footer footer";
+    grid-template-columns: clamp(15rem, 23vw, 20rem) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr auto;
+  }
+
+  .Layout > .site-sidebar {
+    margin: 2.5rem 0 2.5rem var(--blog-gutter);
+  }
+
+  .Layout:has(> .site-sidebar) > .VPContent {
+    padding: 2.5rem var(--blog-gutter) 4rem;
+  }
+}
+
+@media (min-width: 960px) {
+  .Layout:has(> .site-sidebar) { padding-top: var(--vp-nav-height); }
+}
