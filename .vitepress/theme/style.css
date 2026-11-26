@@ -9,14 +9,18 @@
   --vp-c-brand-3: #315f9e;
 }
 
+html { scrollbar-gutter: stable; }
+
 .Layout:has(> .site-sidebar) {
   --blog-gutter: clamp(1.25rem, 3vw, 2.5rem);
+  --blog-layout-width: 92rem;
   display: grid;
   grid-template-areas: "nav" "local" "sidebar" "content" "footer";
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto auto auto 1fr auto;
   align-items: start;
-  max-width: 92rem;
+  width: 100%;
+  max-width: var(--blog-layout-width);
   margin-inline: auto;
 }
 
@@ -37,17 +41,31 @@
 }
 
 .Layout > .VPContent > .VPDoc { padding: 0; }
-.Layout > .VPContent > .VPDoc .content { padding: 0; min-width: 0; }
+.Layout > .VPContent > .VPDoc > .container,
+.Layout > .VPContent > .VPDoc > .container > .content,
+.Layout > .VPContent > .VPDoc.has-aside > .container > .content > .content-container {
+  max-width: none;
+}
+.Layout > .VPContent > .VPDoc > .container > .content { padding: 0; min-width: 0; }
 
 @media (min-width: 760px) {
   .Layout:has(> .site-sidebar) {
-    grid-template-areas: "nav nav" "local local" "sidebar content" "footer footer";
-    grid-template-columns: clamp(15rem, 23vw, 20rem) minmax(0, 1fr);
+    --blog-sidebar-width: clamp(15rem, 23vw, 20rem);
+    --blog-sidebar-top: calc(var(--vp-nav-height) + 3.5rem);
+    grid-template-areas: "nav nav" "local local" ". content" "footer footer";
+    grid-template-columns: var(--blog-sidebar-width) minmax(0, 1fr);
     grid-template-rows: auto auto 1fr auto;
   }
 
   .Layout > .site-sidebar {
-    margin: 2.5rem 0 2.5rem var(--blog-gutter);
+    position: fixed;
+    grid-area: auto;
+    top: var(--blog-sidebar-top);
+    left: max(var(--blog-gutter), calc((100% - var(--blog-layout-width)) / 2 + var(--blog-gutter)));
+    width: calc(var(--blog-sidebar-width) - var(--blog-gutter));
+    max-height: calc(100dvh - var(--blog-sidebar-top) - 1rem);
+    margin: 0;
+    overflow-y: auto;
   }
 
   .Layout:has(> .site-sidebar) > .VPContent {
@@ -57,4 +75,20 @@
 
 @media (min-width: 960px) {
   .Layout:has(> .site-sidebar) { padding-top: var(--vp-nav-height); }
+}
+
+@media (min-width: 1280px) {
+  .Layout:has(> .site-sidebar) {
+    --blog-sidebar-top: calc(var(--vp-nav-height) + 2.5rem);
+    --blog-outline-width: 16rem;
+  }
+
+  .Layout > .VPContent > .VPDoc > .container > .aside {
+    flex: 0 0 var(--blog-outline-width);
+  }
+
+  .Layout > .VPContent > .VPPage,
+  .Layout > .VPContent > .VPDoc:not(.has-aside) {
+    padding-right: var(--blog-outline-width);
+  }
 }

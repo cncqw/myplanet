@@ -1,16 +1,13 @@
 <script setup lang="ts">
-import { onBeforeUnmount, ref } from 'vue'
+import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { withBase } from 'vitepress'
 
 const container = ref<HTMLElement>()
-const status = ref<'idle' | 'loading' | 'ready' | 'failed'>('idle')
+const status = ref<'loading' | 'ready' | 'failed'>('loading')
 let destroy: (() => void) | undefined
 let disposed = false
 
-async function initialize(event: Event) {
-  if (!(event.currentTarget as HTMLDetailsElement).open || status.value !== 'idle') return
-
-  status.value = 'loading'
+onMounted(async () => {
   try {
     const [{ default: APlayer }] = await Promise.all([
       import('aplayer'),
@@ -26,9 +23,11 @@ async function initialize(event: Event) {
       theme: '#487bc1',
       audio: [
         {
-          name: '星间漫步',
+          name: '深蓝',
           artist: 'myplanet · 原创试听',
-          url: withBase('/music/planet-walk.wav'),
+          url: 'https://music.163.com/song/media/outer/url?id=2130043.mp3',
+          cover: 'https://p1.music.126.net/SA0TBtBTYdP3WCLXN_0smQ==/109951165580090356.jpg?param=130y130'
+
         },
       ],
     })
@@ -37,7 +36,7 @@ async function initialize(event: Event) {
   } catch {
     if (!disposed) status.value = 'failed'
   }
-}
+})
 
 onBeforeUnmount(() => {
   disposed = true
@@ -46,41 +45,31 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <details class="music-player" @toggle="initialize">
-    <summary>播放控件</summary>
-    <div class="music-panel">
-      <p v-if="status === 'loading'" role="status">正在加载播放器…</p>
-      <p v-if="status === 'failed'" role="status">播放器加载失败，请刷新后重试。</p>
-      <div ref="container"></div>
-    </div>
-  </details>
+  <div class="music-panel">
+    <p v-if="status === 'loading'" role="status">正在加载播放器…</p>
+    <p v-if="status === 'failed'" role="status">播放器加载失败，请刷新后重试。</p>
+    <div ref="container"></div>
+  </div>
 </template>
 
 <style scoped>
-.music-player { min-width: 0; }
-.music-player summary {
-  display: list-item;
-  min-height: 2.5rem;
-  padding: 0.375rem 0.625rem;
-  border-radius: 0.375rem;
-  background: #f5f5f5;
-  cursor: pointer;
-}
-.music-player summary:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 2px;
-}
-.music-panel { margin-top: 0.5rem; }
+.music-panel { min-width: 0; }
 .music-panel p { padding: 0.375rem; font-size: 0.875rem; }
 .music-panel :deep(.aplayer) {
   margin: 0;
-  border: 1px solid #e5e5e5;
+  border: 1px solid var(--vp-c-divider);
   border-radius: 0.375rem;
-  background: #fff;
-  color: #181818;
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-1);
   box-shadow: none;
 }
 .music-panel :deep(.aplayer-author),
-.music-panel :deep(.aplayer-time) { color: #505050; }
+.music-panel :deep(.aplayer-time) { color: var(--vp-c-text-2); }
+.music-panel :deep(.aplayer .aplayer-info .aplayer-controller .aplayer-time .aplayer-icon path) {
+  fill: var(--vp-c-text-2);
+}
+.music-panel :deep(.aplayer .aplayer-info .aplayer-controller .aplayer-time .aplayer-icon:hover path) {
+  fill: var(--vp-c-text-1);
+}
 .music-panel :deep(.aplayer-info) { padding-right: 0.375rem; }
 </style>

@@ -36,7 +36,6 @@ const visiblePosts = computed(() => selectedCategory.value === null
 </template>
 
 <style scoped>
-.blog-home { max-width: 56rem; }
 .posts { margin: 0; padding: 0; list-style: none; }
 
 .intro { padding-bottom: clamp(2rem, 6vw, 3.5rem); }
