@@ -1,5 +1,7 @@
 ---
 title: 关于 myplanet
+category: 站务
+description: 关于这个博客，以及这里会记录的全栈开发、AI 应用与独立开发实践。
 ---
 # 关于 myplanet
 
