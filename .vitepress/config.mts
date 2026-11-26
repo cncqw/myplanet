@@ -22,7 +22,7 @@ export default defineConfig({
         }
       }
     },
-    outline: { label: '文章目录' },
+    outline: { label: '文章目录', level: [2, 3] },
     lastUpdated: { text: '最后更新' },
     returnToTopLabel: '返回顶部',
     darkModeSwitchLabel: '外观',
