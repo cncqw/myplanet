@@ -1,6 +1,6 @@
 ---
 title: 用 Markdown 写一篇博客
-category: 技术笔记
+category: 技术
 description: 从组织文章结构到发布前检查，用 Markdown 写好一篇带目录的博客。
 ---
 

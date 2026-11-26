@@ -11,7 +11,7 @@ npm run build
 npm run preview
 ```
 
-文章放在 `posts/`，并在 `posts/index.md` 添加链接。
+将 Markdown 文章放在 `posts/` 下，首页和文章归档会自动列出这些文章。
 
 ## Cloudflare Pages
 

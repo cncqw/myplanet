@@ -1,9 +1,17 @@
 ---
 title: 文章
 ---
+<script setup>
+import { withBase } from 'vitepress'
+import { data as posts } from '../.vitepress/theme/posts.data'
+</script>
+
 # 文章
 
-- [Markdown 语法指南](/posts/markdown)
-- [关于 myplanet](/posts/hello-myplanet)
-- [用 Markdown 写一篇博客](/posts/writing-with-markdown)
-- [把一个小工具做成可发布的项目](/posts/shipping-a-small-tool)
+<ul v-if="posts.length">
+  <li v-for="post in posts" :key="post.url">
+    <a :href="withBase(post.url)">{{ post.title }}</a>
+    <template v-if="post.date"> · <time :datetime="post.date">{{ post.date }}</time></template>
+  </li>
+</ul>
+<p v-else>暂无文章。</p>

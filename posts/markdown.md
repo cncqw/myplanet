@@ -2,7 +2,7 @@
 title: Markdown 语法指南
 date: 2026-01-25
 description: 展示基本 Markdown 语法和 HTML 元素格式的示例文章。
-category: 独立开发
+category: 生活
 image: 'https://img.is26.com/https://c2.is26.com/blog/2023/06/chatgpt/c-0.jpg?variant=w=800'
 ---
 

@@ -19,16 +19,19 @@ onMounted(async () => {
       container: container.value,
       autoplay: false,
       preload: 'none',
-      loop: 'none',
-      theme: '#487bc1',
+      loop: 'all',
+      order: 'list',
+      listFolded: false,
+      theme: '#eee',
       audio: [
         {
-          name: '深蓝',
-          artist: 'myplanet · 原创试听',
+          name: '可否轻轻听我讲',
+          artist: '车厘子的车车',
           url: 'https://music.163.com/song/media/outer/url?id=2130043.mp3',
-          cover: 'https://p1.music.126.net/SA0TBtBTYdP3WCLXN_0smQ==/109951165580090356.jpg?param=130y130'
-
         },
+        { name: '星空音乐', url: withBase('/music/amb-stars.mp3') },
+        { name: '清晨海岸', url: withBase('/music/amb-sea.mp3') },
+        { name: '安静咖啡馆', url: withBase('/music/amb-cafe.mp3') },
       ],
     })
     destroy = () => player.destroy()
@@ -65,6 +68,9 @@ onBeforeUnmount(() => {
 }
 .music-panel :deep(.aplayer-author),
 .music-panel :deep(.aplayer-time) { color: var(--vp-c-text-2); }
+.music-panel :deep(.aplayer-list li) { border-color: var(--vp-c-divider); }
+.music-panel :deep(.aplayer-list li:hover),
+.music-panel :deep(.aplayer-list li.aplayer-list-light) { background: var(--vp-c-default-soft); }
 .music-panel :deep(.aplayer .aplayer-info .aplayer-controller .aplayer-time .aplayer-icon path) {
   fill: var(--vp-c-text-2);
 }

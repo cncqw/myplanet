@@ -46,31 +46,50 @@ function selectCategory(category: string | null) {
       </div>
     </section>
 
-    <nav class="sidebar-card categories" aria-labelledby="blog-categories">
-      <h2 id="blog-categories">分类</h2>
-      <ul>
-        <li v-for="category in categories" :key="category.name ?? ''">
-          <button type="button" :aria-pressed="route.path === home && selectedCategory === category.name"
-            @click="selectCategory(category.name)">
-            <span>{{ category.label }}</span>
-            <span class="category-count">{{ category.count }}</span>
-          </button>
-        </li>
-      </ul>
-    </nav>
+    <details class="sidebar-card" open>
+      <summary aria-label="文章分类" title="文章分类">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 5h7l2 2h9v12H3z" />
+        </svg>
+        <span class="collapsed-title">文章分类</span>
+      </summary>
+      <nav class="categories" aria-label="分类">
+        <ul>
+          <li v-for="category in categories" :key="category.name ?? ''">
+            <button type="button" :aria-pressed="route.path === home && selectedCategory === category.name"
+              @click="selectCategory(category.name)">
+              <span>{{ category.label }}</span>
+              <span class="category-count">{{ category.count }}</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </details>
 
-    <section class="sidebar-card" aria-labelledby="blog-music">
-      <h2 id="blog-music">背景音乐</h2>
+    <details class="sidebar-card" open>
+      <summary aria-label="背景音乐" title="背景音乐">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9 18V5l11-2v13M9 9l11-2" />
+          <ellipse cx="6" cy="18" rx="3" ry="2" />
+          <ellipse cx="17" cy="16" rx="3" ry="2" />
+        </svg>
+        <span class="collapsed-title">背景音乐</span>
+      </summary>
       <MusicPlayer />
-    </section>
+    </details>
 
-    <section class="sidebar-card" aria-labelledby="blog-friends">
-      <h2 id="blog-friends">友情链接</h2>
+    <details class="sidebar-card" open>
+      <summary aria-label="友情链接" title="友情链接">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M10 14l4-4m-6 2-3 3a3 3 0 0 0 4 4l3-3m0-8 3-3a3 3 0 0 1 4 4l-3 3" />
+        </svg>
+        <span class="collapsed-title">友情链接</span>
+      </summary>
       <ul v-if="friendLinks.length" class="friends">
         <li v-for="link in friendLinks" :key="link.url"><a :href="link.url">{{ link.name }}</a></li>
       </ul>
       <p v-else class="friends-empty">暂无友情链接</p>
-    </section>
+    </details>
   </aside>
 </template>
 
@@ -85,7 +104,39 @@ function selectCategory(category: string | null) {
   background: var(--blog-card-bg, var(--vp-c-bg));
   color: var(--vp-c-text-1);
 }
-.sidebar-card h2 { margin-bottom: 0.625rem; font-weight: 700; }
+.sidebar-card summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 1.5rem;
+  color: var(--vp-c-text-2);
+  cursor: pointer;
+  list-style: none;
+}
+.sidebar-card summary::-webkit-details-marker { display: none; }
+.sidebar-card summary:hover { color: var(--vp-c-brand-1); }
+.collapsed-title { flex: 1; margin-inline-start: 0.5rem; font-size: 0.875rem; }
+.sidebar-card[open] > summary .collapsed-title { display: none; }
+.sidebar-card[open] > summary { margin-bottom: 0.625rem; }
+.sidebar-card[open] > summary::after {
+  content: '';
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-inline-end: 0.25rem;
+  border-top: 1.5px solid;
+  border-left: 1.5px solid;
+  transform: translateY(0.125rem) rotate(45deg);
+}
+.sidebar-card summary svg {
+  display: block;
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 .sidebar-card a:hover { text-decoration: underline; }
 .profile { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; }
 .avatar {

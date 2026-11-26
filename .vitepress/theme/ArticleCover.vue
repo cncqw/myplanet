@@ -3,10 +3,10 @@ import { computed } from 'vue'
 import { useData, withBase } from 'vitepress'
 
 const { frontmatter, page } = useData()
+const isArticle = computed(() => page.value.relativePath.startsWith('posts/') && page.value.relativePath !== 'posts/index.md')
 const image = computed(() => {
-  const path = page.value.relativePath
   const source = frontmatter.value.image
-  if (!path.startsWith('posts/') || path === 'posts/index.md' || typeof source !== 'string') return ''
+  if (!isArticle.value || typeof source !== 'string') return ''
 
   const url = source.trim()
   return url ? withBase(url) : ''
