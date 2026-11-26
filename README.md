@@ -11,11 +11,7 @@ npm run build
 npm run preview
 ```
 
-文章放在 `posts/`，并在 `posts/index.md` 添加链接。文章 frontmatter 中设置 `comments: true` 可开启评论。
-
-## Artalk
-
-复制 `.env.example` 为 `.env.local`，填写 `VITE_ARTALK_SERVER`（Artalk 服务的 HTTPS 地址）和 `VITE_ARTALK_SITE`（与 Artalk 后台站点名称一致，默认为 `myplanet`）。在 Artalk 后台为该站点配置博客的正式访问域名。部署时在 Pages 项目中配置同名构建环境变量，保存后重新构建。Cloudflare Pages 托管博客静态文件，Artalk 需要单独运行的后端。
+文章放在 `posts/`，并在 `posts/index.md` 添加链接。
 
 ## Cloudflare Pages
 
@@ -29,4 +25,4 @@ npm run preview
 | 构建输出目录 | `.vitepress/dist` |
 | 构建环境变量 | `NODE_VERSION=22` |
 
-部署完成后打开 Pages 分配的域名，访问首页及文章页，检查评论是否能加载。
+部署完成后打开 Pages 分配的域名，访问首页及文章页，检查页面和导航是否正常。

@@ -1,6 +1,5 @@
 ---
 title: 关于 myplanet
-comments: true
 ---
 # 关于 myplanet
 
