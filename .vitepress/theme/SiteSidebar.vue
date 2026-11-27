@@ -42,7 +42,7 @@ function selectCategory(category: string | null) {
       </div>
       <div class="profile-copy">
         <a class="username" :href="'https://github.com/' + username">{{ username }}</a>
-        <p class="signature">记录所学，也记录好奇心。</p>
+        <p class="signature">Living in Heaven and on Earth.</p>
       </div>
     </section>
 

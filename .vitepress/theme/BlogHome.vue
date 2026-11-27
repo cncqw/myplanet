@@ -1,15 +1,21 @@
 <script setup lang="ts">
-import { computed, inject } from 'vue'
+import { computed, inject, ref, watch } from 'vue'
 import { withBase } from 'vitepress'
 import PostCalendar from './PostCalendar.vue'
 import { selectedCategoryKey } from './category'
 import { data as posts } from './posts.data'
 
 const selectedCategory = inject(selectedCategoryKey)!
+const sortedPosts = [...posts].sort((first, second) => second.date.localeCompare(first.date))
+const batchSize = 20
+const visibleCount = ref(batchSize)
 
-const visiblePosts = computed(() => selectedCategory.value === null
-  ? posts
-  : posts.filter(post => post.category === selectedCategory.value))
+const filteredPosts = computed(() => selectedCategory.value === null
+  ? sortedPosts
+  : sortedPosts.filter(post => post.category === selectedCategory.value))
+const visiblePosts = computed(() => filteredPosts.value.slice(0, visibleCount.value))
+
+watch(selectedCategory, () => { visibleCount.value = batchSize })
 </script>
 
 <template>
@@ -35,12 +41,35 @@ const visiblePosts = computed(() => selectedCategory.value === null
         </article>
       </li>
     </ul>
+    <button
+      v-if="visiblePosts.length < filteredPosts.length"
+      class="load-more"
+      type="button"
+      aria-controls="home-posts"
+      @click="visibleCount += batchSize"
+    >
+      加载更多
+    </button>
     <p v-if="!visiblePosts.length" class="description">暂无文章。</p>
   </section>
 </template>
 
 <style scoped>
+.blog-home { max-width: 48rem; margin-inline: auto; }
+
 .posts { margin: 0; padding: 0; list-style: none; }
+.load-more {
+  display: block;
+  margin: 1.5rem auto 0;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 0.625rem;
+  font-size: 0.875rem;
+}
+.load-more:hover, .load-more:focus-visible {
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1);
+}
 
 .intro { padding-bottom: clamp(2rem, 6vw, 2.5rem); }
 .intro h1 {

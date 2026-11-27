@@ -19,14 +19,22 @@ export default {
           viewBox: '0 0 24 24',
           width: 22,
           height: 22,
-          fill: 'none',
-          stroke: 'currentColor',
-          'stroke-width': 1.6,
           'aria-hidden': 'true',
         }, [
-          h('circle', { cx: 12, cy: 12, r: 9 }),
-          h('ellipse', { cx: 12, cy: 12, rx: 4, ry: 9 }),
-          h('path', { d: 'M3 12h18' }),
+          h('defs', [
+            h('clipPath', { id: 'site-logo-ocean' }, [h('circle', { cx: 12, cy: 12, r: 9 })]),
+            h('path', {
+              id: 'site-logo-land',
+              d: 'M2 6l4-3 5 2 1 3-3 1-1 3-3-1-3-3zm6 6 4 1 2 3-2 2-1 4-2-2v-4zm8-7 5-2 6 2 1 3-3 1-1 3-3-2-4 1-2-3zm1 6 4 1-1 4-2 3-2-4zm6 6 4-2 2 3-2 2-4-1z',
+            }),
+          ]),
+          h('g', { 'clip-path': 'url(#site-logo-ocean)', fill: 'currentColor' }, [
+            h('g', { class: 'site-logo-land' }, [
+              h('use', { href: '#site-logo-land' }),
+              h('use', { href: '#site-logo-land', x: 30 }),
+            ]),
+          ]),
+          h('circle', { cx: 12, cy: 12, r: 9, fill: 'none', stroke: 'currentColor', 'stroke-width': 1.5 }),
         ]),
         'doc-before': () => h(ArticleCover),
       })

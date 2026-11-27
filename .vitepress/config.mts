@@ -13,6 +13,12 @@ export default defineConfig({
   title: '你球',
   description: '活在天堂与人间',
   cleanUrls: true,
+  head: [
+    ['link', {
+      rel: 'stylesheet',
+      href: 'https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&display=swap&text=%E4%BD%A0%E7%90%83',
+    }],
+  ],
   lastUpdated: true,
   markdown: {
     config(md) {
@@ -54,7 +60,7 @@ export default defineConfig({
       { text: navIcon('文章', 'M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6'), link: '/posts/' },
       { text: navIcon('关于', 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0zM12 11v6m0-10h.01'), link: '/posts/hello-myplanet' },
     ],
-    socialLinks: [{ icon: 'github', link: 'https://github.com/' }],
+    socialLinks: [{ icon: 'github', link: 'https://github.com/', ariaLabel: 'GitHub' }],
     footer: {
       message: '宇宙是一个假象',
       copyright: '© 2026 你球',
@@ -62,6 +68,15 @@ export default defineConfig({
     search: {
       provider: 'local',
       options: {
+        miniSearch: {
+          options: {
+            tokenize(text) {
+              return Array.from(new Intl.Segmenter('zh-CN', { granularity: 'word' }).segment(text))
+                .filter(part => part.isWordLike)
+                .map(part => part.segment)
+            },
+          },
+        },
         translations: {
           button: { buttonText: '搜索文章', buttonAriaLabel: '搜索文章' },
           modal: {
