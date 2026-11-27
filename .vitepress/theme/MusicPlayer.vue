@@ -25,13 +25,11 @@ onMounted(async () => {
       theme: '#eee',
       audio: [
         {
-          name: '可否轻轻听我讲',
-          artist: '车厘子的车车',
-          url: 'https://music.163.com/song/media/outer/url?id=2130043.mp3',
+          name: '这个世界会好吗',
+          artist: 'Lizhi',
+          cover: 'https://raw.githubusercontent.com/Ventuss-OvO/i-love-nanjing/refs/heads/master/Apple%20Lossless/2016%20-%20%E6%9D%8E%E5%BF%97%E5%8C%97%E4%BA%AC%E4%B8%8D%E6%8F%92%E7%94%B5%E7%8E%B0%E5%9C%BA%202016.5.29/%E6%9D%8E%E5%BF%97%E5%8C%97%E4%BA%AC%E4%B8%8D%E6%8F%92%E7%94%B5%E7%8E%B0%E5%9C%BA%202016.5.29.jpg',
+          url: 'https://i-love-nanjing-records.ventuss.xyz/2016%20-%20%E6%9D%8E%E5%BF%97%E5%8C%97%E4%BA%AC%E4%B8%8D%E6%8F%92%E7%94%B5%E7%8E%B0%E5%9C%BA%202016.5.29/05%20%E8%BF%99%E4%B8%AA%E4%B8%96%E7%95%8C%E4%BC%9A%E5%A5%BD%E5%90%97%20(2016%20unplugged).m4a',
         },
-        { name: '星空音乐', url: withBase('/music/amb-stars.mp3') },
-        { name: '清晨海岸', url: withBase('/music/amb-sea.mp3') },
-        { name: '安静咖啡馆', url: withBase('/music/amb-cafe.mp3') },
       ],
     })
     destroy = () => player.destroy()
